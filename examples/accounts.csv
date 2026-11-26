@@ -1,0 +1,4 @@
+domain,employees,mail_host
+small.test,40,Google
+mid.test,250,Microsoft
+big.test,2000,Proofpoint
