@@ -1,0 +1,10 @@
+{
+  "name": "outbound-contact-allocator",
+  "description": "Go CLI that decides how many people to contact per account by headcount band and routes each account to one channel, email or LinkedIn, from its mail host.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

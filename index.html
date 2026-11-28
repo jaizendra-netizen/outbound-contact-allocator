@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>outbound-contact-allocator | OneGTMLab</title>
+<meta name="description" content="Go CLI that decides how many people to contact per account by headcount band and routes each account to one channel, email or LinkedIn, from its mail host.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">outbound-contact-allocator</h1>
+<p dir="auto">Two decisions an outbound list needs before it is send-ready, made the way the OneGTMLab outbound sales playbook makes them:</p>
+<ol dir="auto">
+<li><strong>How many people per account.</strong> Under about 100 employees keep one person, between 100 and 500 two, above 500 two or three.</li>
+<li><strong>Which one channel reaches them.</strong> The mail gateway check decides: accounts whose mail is hosted by Google or Microsoft go to<br>
+email, accounts behind another host (for example a security gateway) go to LinkedIn. Each account gets exactly one channel.</li>
+</ol>
+<p dir="auto">Go 1.20+, standard library only.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">go run <span class="pl-c1">.</span> examples/accounts.csv</pre></div>
+<p dir="auto">Input columns: <code class="notranslate">domain,employees,mail_host</code> (the host name comes from your own MX lookup). Output is CSV:</p>
+<pre class="notranslate"><code class="notranslate">domain,employees,contacts,channel
+small.test,40,1,email
+mid.test,250,2,email
+big.test,2000,2-3,linkedin
+</code></pre>
+<p dir="auto">The band edges are the playbook's "about" figures; change <code class="notranslate">Contacts</code> in <code class="notranslate">allocate.go</code> if your market needs other cut-offs.<br>
+The <code class="notranslate">.test</code> domains in <code class="notranslate">examples/</code> are placeholders.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">go <span class="pl-c1">test</span> ./...</pre></div>
+<h2 dir="auto">Source of the rules</h2>
+<p dir="auto"><a href="https://www.onegtmlab.dev/growth-playbooks/outbound-sales">Outbound Sales Playbook</a>: "Choose how many people per account" and<br>
+"Route each lead to one channel". MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/outbound-contact-allocator">github.com/jaizendra-netizen/outbound-contact-allocator</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
